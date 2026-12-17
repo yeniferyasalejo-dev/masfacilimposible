@@ -1,6 +1,6 @@
 # Más fácil, imposible
 
-Landing del asistente personal de Tpaga. Borrador: tiene `noindex` y datos marcados con "⚠️ Validar".
+Landing del agente financiero y de compras de Tpaga. Borrador: tiene `noindex` y datos marcados con "⚠️ Validar".
 
 ## Verla en tu computador
 

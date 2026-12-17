@@ -7,21 +7,21 @@ const C={n:'#0B1433',t:'#101C45',c:'#1FAFDB',cc:'#5CCBF0',m:'#FFB938',l:'#C6EC5B
 const onda=[30,70,120,60,150,90,180,110,50,140,80,160,60,100,40].map(h=>`<i style="width:16px;height:${h}px;border-radius:9px;background:${C.t}"></i>`).join('')
 const nudo=(c,w=34)=>`<svg viewBox="0 0 720 540" style="position:absolute;inset:0"><path d="M-40 330C120 120 330 90 400 250S250 480 190 330 330 60 500 160 600 430 430 420 270 250 420 220 640 250 780 180" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/></svg>`
 const T={
- // fila de arriba: los enredos
- 'recibo':[C.m,C.t,`<div class="pap" style="transform:rotate(-5deg)"><small>Recibo de la luz</small><b>Vence mañana</b><hr><hr style="width:60%"></div>`],
- 'mensajes':[C.l,C.t,`<div class="h" style="font:800 220px/.85 F">128</div><p>mensajes sin leer</p>`],
- 'enlace':[C.g,C.n,`<div class="glo"><small>Número desconocido</small>Pague HOY con 50 % de descuento</div><p>¿Esto es real?</p>`],
- 'audio':[C.cc,C.t,`<div style="display:flex;gap:12px;align-items:center;height:200px">${onda}</div><p>Audio de 7 minutos</p>`],
- 'cita':[C.i,C.t,`${ic('Stethoscope',150)}<div class="h">¿Cuándo era la cita?</div>`],
+ // fila de arriba: las preguntas
+ 'lista':[C.m,C.t,`<div class="pap" style="transform:rotate(-5deg)"><small>Para el mercado</small><b>Leche, huevos…</b><hr><hr style="width:60%"></div>`],
+ 'cuotas':[C.l,C.t,`<div class="h" style="font:800 220px/.85 F">36</div><p>cuotas, ¿y el total?</p>`],
+ 'quieta':[C.g,C.n,`<div class="glo"><small>Tengo 2 millones</small>¿Los invierto o los dejo quietos?</div><p>¿Qué hago?</p>`],
+ 'cdt':[C.cc,C.t,`${ic('Percent',150,C.t,2.4)}<div class="h">¿Qué CDT paga más?</div>`],
+ 'seguro':[C.i,C.t,`${ic('Car',150)}<div class="h">¿Qué cubre mi seguro?</div>`],
  // fila del centro: formas grandes, quedan detrás del texto
  'nudo-cian':['#1B2F74',C.w,nudo(C.c)], 'chulo':[C.l,C.t,ic('Check',330,C.t,3)], 'nudo-mango':[C.g,C.w,nudo(C.m)],
- 'voz':[C.m,C.t,ic('Mic',270,C.t,2)], 'nudo-lulo':['#16224F',C.w,nudo(C.l)], 'campana':[C.cc,C.t,ic('BellRing',270,C.t,2)],
- // fila de abajo: lo resuelto
- 'recordatorio':[C.w,C.t,`<span class="ico" style="background:${C.m}">${ic('BellRing',76)}</span><div class="h">Te aviso un día antes</div>`],
- 'estafa':[C.t,C.w,`<span class="ico" style="background:${C.g};color:${C.n}">${ic('ShieldAlert',76)}</span><div class="h">Es estafa. No lo abras</div>`],
- 'resumen':[C.l,C.t,`<div class="h" style="font:800 74px/1.1 F">128 mensajes,<br>3 importan</div><div class="li"><i></i><i style="width:78%"></i><i style="width:54%"></i></div>`],
- 'mensaje-listo':[C.cc,C.t,`<div class="glo" style="color:${C.t}">Buenas tardes. ¿Qué día puede venir a revisar?</div><p>Mensaje listo ${ic('CheckCheck',56)}</p>`],
- 'lluvia':[C.i,C.t,`<span class="ico" style="background:${C.t};color:${C.l}">${ic('Umbrella',76)}</span><div class="h">Hoy lleva sombrilla</div>`],
+ 'carrito':[C.m,C.t,ic('ShoppingCart',270,C.t,2)], 'nudo-lulo':['#16224F',C.w,nudo(C.l)], 'alcancia':[C.cc,C.t,ic('PiggyBank',280,C.t,2)],
+ // fila de abajo: lo que responde el agente
+ 'soat':[C.w,C.t,`<span class="ico" style="background:${C.m}">${ic('Motorbike',76)}</span><div class="h">El SOAT, sin vueltas</div>`],
+ 'cubre':[C.t,C.w,`<span class="ico" style="background:${C.g};color:${C.n}">${ic('ShieldCheck',76)}</span><div class="h">Qué cubre y qué no</div>`],
+ 'tasas':[C.l,C.t,`<div class="h">Tasas,<br>lado a lado</div><div class="li"><i></i><i style="width:78%"></i><i style="width:54%"></i></div>`],
+ 'carrito-listo':[C.cc,C.t,`<div class="glo" style="color:${C.t}">Agregué 3 productos a tu carrito</div><p>Van $42.450 ${ic('CheckCheck',56)}</p>`],
+ 'decides':[C.i,C.t,`<span class="ico" style="background:${C.t};color:${C.l}">${ic('HandCoins',76)}</span><div class="h">Tú decides y tú pagas</div>`],
 }
 const css=`@font-face{font-family:Y;src:url(${f('@fontsource/young-serif','young-serif-latin-400-normal.woff2')})}@font-face{font-family:F;font-weight:300 900;src:url(${f('@fontsource-variable/figtree','figtree-latin-wght-normal.woff2')})}
 *{box-sizing:border-box;margin:0}body{width:720px;height:540px}.k{position:relative;width:720px;height:540px;padding:52px;display:flex;flex-direction:column;gap:30px;align-items:center;justify-content:center;text-align:center;font:650 44px/1.2 F;overflow:hidden}
